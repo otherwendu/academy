@@ -1,0 +1,1 @@
+{"name": "Академия", "short_name": "Академия", "start_url": "./", "scope": "./", "display": "standalone", "lang": "ru", "background_color": "#111316", "theme_color": "#111316", "icons": [{"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]}
