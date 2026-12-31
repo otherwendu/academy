@@ -122,6 +122,19 @@ dt { font-size: 13px; color: var(--muted); } dd { margin-top: 3px; font-size: 25
 .log { display: grid; gap: 13px; } .log li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; align-items: baseline; } .log-t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .log-k { grid-column: 1; font-size: 13px; color: var(--muted); } .log b { grid-column: 2; grid-row: 1 / 3; align-self: center; font-weight: 500; } .log .low { color: var(--bad); }
 
+/* ── Общий прогресс: строка состояния и окно связи ── */
+.sync-card { display: grid; gap: 14px; justify-items: start; } .sync-card p { color: var(--muted); font-size: 14.5px; }
+.sync { width: min(480px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); margin: auto; padding: 0; border: 0; border-radius: 16px; background: var(--panel); color: var(--ink); box-shadow: inset 0 1px 0 var(--edge), 0 24px 70px rgba(0, 0, 0, .55); overflow: auto; overscroll-behavior: contain; }
+.sync::backdrop { background: rgba(8, 9, 11, .72); }
+.sync-in { position: relative; display: grid; gap: 16px; padding: 26px 28px 28px; } .sync-in h2 { padding-right: 44px; font-size: 21px; } .sync-in p { color: var(--soft); font-size: 15px; } .sync-in .dim { color: var(--muted); font-size: 14px; }
+.sync-in section { display: grid; gap: 8px; padding-top: 18px; border-top: 1px solid var(--line); }
+.sync-x { position: absolute; top: 16px; right: 16px; width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-btn); color: var(--muted); } .sync-x:hover { background: var(--hover); color: var(--ink); }
+.sync-code { display: block; padding: 18px 12px; border-radius: var(--r-btn); background: var(--bg); text-align: center; font-size: clamp(19px, 5.4vw, 25px); line-height: 1.2; font-weight: 500; letter-spacing: .035em; white-space: nowrap; user-select: all; -webkit-user-select: all; }
+.sync-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; } .sync-row .btn { flex: 0 0 auto; }
+.sync-field { flex: 1 1 230px; min-width: 0; min-height: 46px; padding: 0 14px; border: 0; border-radius: var(--r-btn); background: var(--bg); box-shadow: inset 0 0 0 1px var(--line); font-size: 17px; letter-spacing: .03em; text-transform: uppercase; } .sync-field::placeholder { color: #6d747d; }
+.sync-in .sync-msg { min-height: 22px; font-size: 14.5px; color: var(--soft); } .sync-in .sync-msg:empty { display: none; } .sync-in .sync-msg.bad { color: var(--bad); }
+.sync-off { justify-self: start; min-height: 44px; color: var(--muted); font-size: 14.5px; text-decoration: underline; text-underline-offset: 3px; } .sync-off[data-sure] { color: var(--bad); }
+
 /* ── Повторение ── */
 .panel { background: var(--panel); border-radius: var(--r-card); box-shadow: inset 0 1px 0 var(--edge); padding: 26px 28px; display: grid; gap: 18px; }
 .review-top { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 44px; align-items: center; } .review-top > div { display: grid; gap: 14px; } .review-top p { color: var(--soft); }
@@ -300,6 +313,7 @@ dt { font-size: 13px; color: var(--muted); } dd { margin-top: 3px; font-size: 25
 .c-node { position: absolute; right: -2%; top: -2%; width: 78%; } .card:nth-child(-n+2) .c-node { width: 72%; right: 2%; top: -4%; } .c-node img { display: block; width: 100%; height: auto; } .c-node img + img { position: absolute; inset: 0; opacity: var(--lit, 0); transition: opacity .35s ease-out; }
 .card h3 { font-size: 24px; line-height: 1.15; letter-spacing: -.022em; } .card .c-tag { color: var(--soft); font-size: 14.5px; }
 .card .c-mod { margin-top: 14px; font-size: 14.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .card .c-prog { width: 100%; margin: 9px 0 8px; background: rgba(255, 255, 255, .14); } .c-row { display: flex; justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--muted); } .c-row b { font-weight: 500; color: var(--accent-ink); } .off .c-row b { color: var(--muted); }
+.h-sync { display: grid; gap: 10px; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); } .h-sync .sync-card p { max-width: 62ch; }
 .h-note { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 44px; margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; } .h-note b { display: block; color: var(--ink); font-weight: 500; }
 @media (max-width: 1080px) { .home { padding: 0 28px 48px; } .card, .card:nth-child(-n+2) { grid-column: span 3; min-height: 320px; } .card:last-child { grid-column: 1 / -1; } }
 @media (max-width: 760px) {
@@ -325,7 +339,7 @@ dt { font-size: 13px; color: var(--muted); } dd { margin-top: 3px; font-size: 25
 <div class="c-viz" id="h-viz"></div>
 <div class="c-lead"><div class="c-eye" id="h-eye"></div><h1 id="h-title">Академия</h1><p class="c-meta" id="h-meta"></p><div class="c-prog" id="h-prog" hidden><i></i></div><div class="c-act"><a class="btn" id="h-go" href="hydraulics/">Открыть</a></div></div>
 </section>
-<header class="h-sec"><h2>Курсы</h2><p>Прогресс хранится на этом устройстве</p></header>
+<header class="h-sec"><h2>Курсы</h2></header>
 <div class="cards">
 <a class="card" id="card-english" href="english/" style="--accent:#ee4b3c;--accent-ink:#ff8a7c"><span class="c-node"><img src="img/english-a-s.webp" alt="" width="780" height="535" loading="lazy"><img src="img/english-b-s.webp" alt="" width="780" height="535" loading="lazy"></span><h3>Shift English</h3><span class="c-tag">Английский для механика и IELTS</span><span class="c-mod"></span><span class="c-prog"><i></i></span><span class="c-row"><span class="c-count"></span><b></b></span></a>
 <a class="card" id="card-hydraulics" href="hydraulics/" style="--accent:#f0a21a;--accent-ink:#f5b445"><span class="c-node"><img src="img/hydraulics-a-s.webp" alt="" width="780" height="535" loading="lazy"><img src="img/hydraulics-b-s.webp" alt="" width="780" height="535" loading="lazy"></span><h3>Напор</h3><span class="c-tag">Гидравлика спецтехники</span><span class="c-mod"></span><span class="c-prog"><i></i></span><span class="c-row"><span class="c-count"></span><b></b></span></a>
@@ -333,11 +347,282 @@ dt { font-size: 13px; color: var(--muted); } dd { margin-top: 3px; font-size: 25
 <a class="card" id="card-engines" href="engines/" style="--accent:#ff7a33;--accent-ink:#ff9d66"><span class="c-node"><img src="img/engines-a-s.webp" alt="" width="780" height="535" loading="lazy"><img src="img/engines-b-s.webp" alt="" width="780" height="535" loading="lazy"></span><h3>Такт</h3><span class="c-tag">Дизельные двигатели</span><span class="c-mod"></span><span class="c-prog"><i></i></span><span class="c-row"><span class="c-count"></span><b></b></span></a>
 <a class="card" id="card-fuel" href="fuel/" style="--accent:#1fc48f;--accent-ink:#4fdcaf"><span class="c-node"><img src="img/fuel-a-s.webp" alt="" width="780" height="535" loading="lazy"><img src="img/fuel-b-s.webp" alt="" width="780" height="535" loading="lazy"></span><h3>Впрыск</h3><span class="c-tag">Топливные системы дизелей</span><span class="c-mod"></span><span class="c-prog"><i></i></span><span class="c-row"><span class="c-count"></span><b></b></span></a>
 </div>
+<section class="h-sync" id="h-sync"><h2>Общий прогресс</h2></section>
 <div class="h-note"><p id="h-install"><b>Установить на телефон</b>Открой эту страницу в Safari, нажми «Поделиться» и выбери «На экран „Домой“». Академия будет открываться как приложение.</p><p><b>Работа без сети</b>После первого открытия все пять курсов сохраняются на устройстве и открываются без интернета.</p></div>
 </main>
 <script>window.COURSES = [{"id": "english", "name": "Shift English", "tagline": "Английский для механика и IELTS", "node": "Рация механика: корпус со снятой крышкой, видны аккумуляторы", "part": "Глава", "first": "10 глав, 592 слова, 80 идиом", "total": 112, "theme": {"accent": "#ee4b3c", "accent-hi": "#f76656", "accent-lo": "#dc3a2c", "accent-deep": "#dc3a2c", "accent-ink": "#ff8a7c", "on-accent": "#1c0300", "tint": "rgba(238,75,60,.11)", "warn": "#e9b44c", "bad": "#f57a96", "bad-bg": "#2d1a21"}}, {"id": "hydraulics", "name": "Напор", "tagline": "Гидравлика спецтехники", "node": "Гидроцилиндр в разрезе: гильза, поршень с уплотнениями, шток, масло под давлением и на сливе", "part": "Модуль", "first": "10 модулей, от давления до диагностики", "total": 72, "theme": {"accent": "#f0a21a", "accent-hi": "#f8b43a", "accent-lo": "#e39612", "accent-deep": "#e39612", "accent-ink": "#f5b445", "on-accent": "#1c1200", "tint": "rgba(240,162,26,.11)", "warn": "#e9b44c"}}, {"id": "electrics", "name": "Контур", "tagline": "Электрика спецтехники 24 В", "node": "Реле 24 В в разрезе: катушка с медной обмоткой, сердечник, якорь и контакты", "part": "Модуль", "first": "6 модулей, от закона Ома до CAN-шины", "total": 44, "theme": {"accent": "#2fb1e6", "accent-hi": "#55c4f0", "accent-lo": "#1c9cd2", "accent-deep": "#1c9cd2", "accent-ink": "#70cbf2", "on-accent": "#00131c", "tint": "rgba(47,177,230,.11)", "warn": "#e9b44c"}}, {"id": "engines", "name": "Такт", "tagline": "Дизельные двигатели", "node": "Поршень с шатуном в разрезе: камера сгорания, кольца, палец, вкладыш", "part": "Модуль", "first": "6 модулей, от четырёх тактов до диагностики", "total": 44, "theme": {"accent": "#ff7a33", "accent-hi": "#ff9350", "accent-lo": "#ee6820", "accent-deep": "#ee6820", "accent-ink": "#ff9d66", "on-accent": "#1e0a00", "tint": "rgba(255,122,51,.11)", "warn": "#e9b44c", "bad": "#f57a96", "bad-bg": "#2d1a21"}}, {"id": "fuel", "name": "Впрыск", "tagline": "Топливные системы дизелей", "node": "Форсунка Common Rail в разрезе: электромагнит, канал высокого давления, пружина и игла", "part": "Модуль", "first": "6 модулей, от топлива до Common Rail", "total": 44, "theme": {"accent": "#1fc48f", "accent-hi": "#3dd6a5", "accent-lo": "#14ae7d", "accent-deep": "#14ae7d", "accent-ink": "#4fdcaf", "on-accent": "#00180f", "tint": "rgba(31,196,143,.11)", "warn": "#e9b44c"}}];</script>
 <script>
-/* Общая главная: читает прогресс, который курсы сохранили на этом устройстве. Ничего не отправляет. */
+/* Академия: один прогресс на телефоне и маке.
+   Устройства связаны общим кодом. Прогресс не перезаписывается, а объединяется: результат не зависит от того,
+   кто сверился первым, и повторная сверка ничего не меняет. Поэтому пропавшая связь не страшна, следующая сверка всё догонит.
+   Работает и в курсах, и на общей главной сайта. Хранилище: sync-server/. */
+(function () {
+  'use strict';
+  const W = window, Y = W.AcademySync = {};
+  const HOST = W.ACADEMY_SYNC_HOST || 'https://academy-progress-sync.netlify.app/sync';
+  const ABC = '23456789ABCDEFGHJKMNPQRSTUVWXYZ', STEP = [1, 3, 7, 16, 35, 90], DAY = 864e5;
+  const native = W.webkit && W.webkit.messageHandlers && W.webkit.messageHandlers.academy;
+  const HERE = native ? 'на этом маке' : 'на этом устройстве', THERE = native ? 'телефоном' : 'маком';
+
+  /* ── Объединение ──────────────────────────────────────── */
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function num(x) { return typeof x === 'number' && isFinite(x) ? x : 0; }
+  function obj(x) { return x && typeof x === 'object' && !Array.isArray(x) ? x : {}; }
+  /* Запись с постоянным порядком ключей: одинаковые данные всегда дают одинаковый текст. */
+  function canon(x) {
+    if (Array.isArray(x)) return '[' + x.map(canon).join(',') + ']';
+    if (x && typeof x === 'object') return '{' + Object.keys(x).filter(function (k) { return x[k] !== undefined; }).sort().map(function (k) { return JSON.stringify(k) + ':' + canon(x[k]); }).join(',') + '}';
+    return JSON.stringify(x === undefined ? null : x);
+  }
+  /* Из двух значений берётся более позднее; при равном времени выбор всё равно одинаков на обоих устройствах. */
+  function later(a, b, at) {
+    if (!a) return b; if (!b) return a;
+    const x = at(a), y = at(b);
+    return x !== y ? (x > y ? a : b) : canon(a) < canon(b) ? a : b;
+  }
+  function union(a, b, pick) {
+    const out = {};
+    Object.keys(a).forEach(function (k) { out[k] = has(b, k) ? pick(a[k], b[k]) : a[k]; });
+    Object.keys(b).forEach(function (k) { if (!has(a, k)) out[k] = b[k]; });
+    return out;
+  }
+  function dayMs(key) { return Date.parse(key + 'T00:00:00Z') || 0; }
+  function sums(by) {
+    const days = {}; let total = 0;
+    Object.keys(by).forEach(function (dev) { Object.keys(by[dev]).forEach(function (d) { total += by[dev][d]; if (d !== 'rest') days[d] = (days[d] || 0) + by[dev][d]; }); });
+    return { days: days, total: total };
+  }
+  /* Баллы считаются отдельно по устройствам и потом складываются. Всё, что прибавилось после прошлой сверки, заработано здесь. */
+  Y.tidy = function (d) {
+    if (!d.dev) d.dev = random(8);
+    d.by = obj(d.by); d.fixed = obj(d.fixed); d.days = obj(d.days); d.done = obj(d.done); d.srs = obj(d.srs); d.errs = obj(d.errs);
+    d.log = Array.isArray(d.log) ? d.log : [];
+    const known = sums(d.by), mine = d.by[d.dev] || {}; let added = 0, touched = false;
+    Object.keys(d.days).forEach(function (k) {
+      const gap = num(d.days[k]) - (known.days[k] || 0);
+      if (gap > 0 || !has(known.days, k)) { mine[k] = (mine[k] || 0) + Math.max(0, gap); added += Math.max(0, gap); touched = true; }
+    });
+    const rest = num(d.xp) - known.total - added;
+    if (rest > 0) { mine.rest = (mine.rest || 0) + rest; touched = true; }
+    if (touched) d.by[d.dev] = mine;
+    return d;
+  };
+  function touchedAt(x) { return x.t || dayMs(x.due) - (STEP[x.b] || 1) * DAY; }
+  function errAt(e) { return e.u || e.t || 0; }
+  function resumeAt(x) { return x.resumeAt || (x.resume ? x.resume.t || 0 : 0); }
+  /* Что уходит в хранилище. Личные настройки устройства (звук) остаются на нём. */
+  Y.pack = function (d) {
+    return { v: 3, by: d.by, done: d.done, srs: d.srs, errs: d.errs, fixed: d.fixed, log: d.log, resume: d.resume || null, resumeAt: resumeAt(d), brief: d.brief || null };
+  };
+  Y.merge = function (d, r) {
+    r = obj(r);
+    d.by = union(obj(d.by), obj(r.by), function (a, b) { return union(a, b, Math.max); });
+    d.done = union(obj(d.done), obj(r.done), function (a, b) { return { acc: Math.max(num(a.acc), num(b.acc)), n: Math.max(num(a.n), num(b.n)), at: (a.at || '') > (b.at || '') ? a.at : b.at }; });
+    d.srs = union(obj(d.srs), obj(r.srs), function (a, b) { const x = touchedAt(a), y = touchedAt(b); return x !== y ? (x > y ? a : b) : a.due !== b.due ? (a.due < b.due ? a : b) : canon(a) < canon(b) ? a : b; });
+    /* Ошибка, разобранная на одном устройстве, не возвращается с другого. */
+    const errs = union(obj(d.errs), obj(r.errs), function (a, b) { return later(a, b, errAt); }), fixed = union(obj(d.fixed), obj(r.fixed), Math.max), old = Date.now() - 180 * DAY;
+    Object.keys(fixed).forEach(function (k) {
+      if (errs[k] && errAt(errs[k]) > fixed[k]) delete fixed[k];
+      else { delete errs[k]; if (fixed[k] < old) delete fixed[k]; }
+    });
+    d.errs = errs; d.fixed = fixed;
+    const seen = {};
+    d.log = (d.log || []).concat(Array.isArray(r.log) ? r.log : []).filter(function (h) { const k = h.t + '|' + h.id; if (seen[k]) return false; seen[k] = 1; return true; })
+      .sort(function (a, b) { return a.t - b.t || (String(a.id) < String(b.id) ? -1 : 1); }).slice(-400);
+    const mine = { resume: d.resume || null, resumeAt: resumeAt(d) }, its = { resume: r.resume || null, resumeAt: resumeAt(r) }, res = later(mine, its, function (x) { return x.resumeAt; });
+    d.resume = res.resume; d.resumeAt = res.resumeAt;
+    d.brief = later(d.brief, r.brief, function (x) { return x.at || 0; }) || null;
+    const s = sums(d.by), keys = Object.keys(s.days).sort(), last = keys[keys.length - 1] || null;
+    d.days = s.days; d.xp = s.total; d.lastDay = last; d.streak = 0;
+    if (last) for (let t = dayMs(last); has(s.days, new Date(t).toISOString().slice(0, 10)); t -= DAY) d.streak++;
+    return d;
+  };
+  Y.canon = canon;
+  function blank(d) { return !Object.keys(d.by).length && !Object.keys(d.done).length && !Object.keys(d.srs).length && !d.log.length && !d.resume; }
+
+  /* ── Код ──────────────────────────────────────────────── */
+  function random(n) {
+    let s = '';
+    while (s.length < n) { const b = crypto.getRandomValues(new Uint8Array(32)); for (let i = 0; i < b.length && s.length < n; i++) if (b[i] < 248) s += ABC[b[i] % 31]; }
+    return s;
+  }
+  function get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function set(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch (e) { /* хранилища может не быть */ } }
+  let code = (native ? W.__ACADEMY_LINK : get('academy.link')) || '';
+  function setCode(c) {
+    code = c;
+    if (native) native.postMessage({ type: 'link', code: c }); else set('academy.link', c);
+    if (!c) set('academy.synced', '');
+  }
+  Y.linked = function () { return !!code; };
+  Y.pretty = function (c) { return c.replace(/(.{4})(?=.)/g, '$1-'); };
+  /* Код могут набрать на русской раскладке: одинаковые на вид буквы принимаются. */
+  Y.clean = function (s) {
+    const RU = { 'А': 'A', 'В': 'B', 'С': 'C', 'Е': 'E', 'Н': 'H', 'К': 'K', 'М': 'M', 'Р': 'P', 'Т': 'T', 'Х': 'X', 'У': 'Y' };
+    return String(s).toUpperCase().replace(/[А-ЯЁ]/g, function (c) { return RU[c] || c; }).replace(/[\s\-–—_.]/g, '');
+  };
+
+  /* ── Связь ────────────────────────────────────────────── */
+  function call(body, keep) {
+    const stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 15000), text = JSON.stringify(Object.assign({ code: code }, body));
+    /* Обычный текст вместо JSON в заголовке: браузер не делает лишний проверочный запрос. */
+    return fetch(HOST, { method: 'POST', body: text, headers: { 'content-type': 'text/plain' }, signal: stop.signal, keepalive: !!keep && text.length < 30000, credentials: 'omit', referrerPolicy: 'no-referrer' })
+      .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
+      .then(function (x) { clearTimeout(timer); return x; }, function (e) { clearTimeout(timer); throw e; });
+  }
+  let fail = '';
+  const watchers = [];
+  function tell() { watchers.forEach(function (f) { f(); }); }
+  Y.watch = function (f) { watchers.push(f); };
+
+  /* Один курс. src: load() отдаёт данные, save(d) сохраняет, changed() сообщает, что с другого устройства пришло новое. */
+  function Course(id, src) {
+    let etag = null, there = null, busy = null, again = false;
+    async function round(quick, keep) {
+      for (let i = 0; i < 5; i++) {
+        let remote = null, d;
+        if (!(quick && etag && i === 0)) {
+          const g = await call({ op: 'get', course: id, etag: etag });
+          if (g.status === 404) { const e = new Error('unknown'); e.unknown = true; throw e; }
+          if (g.status !== 200) throw new Error('get ' + g.status);
+          if (!g.body.same) { remote = g.body.state; etag = g.body.etag; there = remote ? canon(remote) : null; }
+        }
+        d = Y.tidy(src.load());
+        const before = canon(Y.pack(d));
+        if (remote) Y.merge(d, remote);
+        const text = canon(Y.pack(d));
+        if (text !== before) { src.save(d); src.changed(); } else src.save(d);
+        if (text === there || (there === null && blank(d))) return;
+        const p = await call({ op: 'put', course: id, etag: etag, state: Y.pack(d) }, keep);
+        if (p.status === 200) { etag = p.body.etag; there = text; return; }
+        if (p.status !== 409 && p.status !== 404) throw new Error('put ' + p.status);
+        etag = null; there = null;                 /* запись успели поменять: читаем заново и объединяем */
+      }
+      throw new Error('busy');
+    }
+    this.reset = function () { etag = null; there = null; };
+    this.sync = function (quick, keep) {
+      if (!code) return Promise.resolve(false);
+      if (busy) { again = true; return busy; }
+      busy = round(quick, keep).then(function () { return true; }).finally(function () { busy = null; if (again) { again = false; return this.sync(true); } }.bind(this));
+      return busy;
+    };
+  }
+  let courses = [], timer = 0, lastTry = 0;
+  Y.now = function (quick, keep) {
+    if (!code || !courses.length) return Promise.resolve(false);
+    clearTimeout(timer); timer = 0; lastTry = Date.now();
+    const used = code;
+    return Promise.all(courses.map(function (c) { return c.sync(quick, keep); })).then(function () {
+      if (code === used) { fail = ''; set('academy.synced', String(Date.now())); }
+      tell(); return true;
+    }, function (e) {
+      if (code === used) fail = e && e.unknown ? 'unknown' : 'net';
+      tell(); return false;
+    });
+  };
+  Y.soon = function (ms) { if (code && courses.length) { clearTimeout(timer); timer = setTimeout(function () { Y.now(true); }, ms || 3000); } };
+  Y.attach = function (list) {
+    courses = list.map(function (x) { return new Course(x.id, x); });
+    const wake = function () { if (code && document.visibilityState !== 'hidden' && Date.now() - lastTry > 8000) Y.now(); };
+    document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') { if (timer) Y.now(true, true); } else wake(); });
+    W.addEventListener('focus', wake); W.addEventListener('online', wake);
+    W.addEventListener('pageshow', function (e) { if (e.persisted) wake(); });
+    if (code) Y.now();
+  };
+  /* Mac: код мог появиться в соседнем приложении. */
+  Y.relink = function (c) { if (c === code) return; code = c || ''; fail = ''; courses.forEach(function (x) { x.reset(); }); tell(); if (code) Y.now(); };
+
+  Y.status = function () {
+    if (!code) return 'Прогресс хранится только ' + HERE + '.';
+    if (fail === 'unknown') return 'Код больше не действует. Отключи его и свяжи устройства заново.';
+    const t = Number(get('academy.synced')) || 0, d = new Date(t), same = t && new Date().toDateString() === d.toDateString();
+    const at = t ? (same ? 'сегодня' : String(d.getDate()).padStart(2, '0') + '.' + String(d.getMonth() + 1).padStart(2, '0')) + ' в ' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0') : '';
+    return fail ? 'Нет связи с хранилищем. Прогресс сохранён ' + HERE + ' и сверится автоматически.' + (at ? ' Последняя сверка ' + at + '.' : '') : at ? 'Прогресс общий с ' + THERE + '. Сверено ' + at + '.' : 'Идёт первая сверка.';
+  };
+  Y.action = function () { return code ? 'Настроить связь' : 'Связать с ' + THERE; };
+
+  /* ── Окно связи ───────────────────────────────────────── */
+  function el(tag, props) {
+    const n = document.createElement(tag); props = props || {};
+    Object.keys(props).forEach(function (k) { if (k === 'text') n.textContent = props[k]; else if (k === 'on') n.addEventListener('click', props[k]); else n.setAttribute(k, props[k]); });
+    for (let i = 2; i < arguments.length; i++) if (arguments[i]) n.append(arguments[i]);
+    return n;
+  }
+  function button(text, on, second) { return el('button', { type: 'button', class: 'btn' + (second ? ' btn-second' : ''), text: text, on: on }); }
+  function copy(text) {
+    if (native) { native.postMessage({ type: 'copy', text: text }); return Promise.resolve(); }
+    return navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject(new Error('нет буфера'));
+  }
+  Y.open = function () {
+    const box = el('div', { class: 'sync-in' }), dlg = el('dialog', { class: 'sync', 'data-nospeak': 'true', 'aria-label': 'Общий прогресс' }, box);
+    const x = el('button', { type: 'button', class: 'sync-x', 'aria-label': 'Закрыть', on: function () { dlg.close(); } });
+    x.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+    let msg;
+    function say(text, bad) { msg.textContent = text; msg.className = 'sync-msg' + (bad ? ' bad' : ''); }
+    function start() { fail = ''; set('academy.synced', ''); courses.forEach(function (c) { c.reset(); }); draw(); Y.now(); }
+    function create(b) {
+      b.disabled = true; say('Создаю код…');
+      const fresh = random(16);
+      call({ op: 'create', code: fresh }).then(function (r) { if (r.status !== 201) throw new Error('create ' + r.status); setCode(fresh); start(); })
+        .catch(function () { b.disabled = false; say('Нет связи с хранилищем. Проверь интернет и нажми ещё раз.', true); });
+    }
+    function join(b, input) {
+      const c = Y.clean(input.value);
+      if (!/^[2-9A-HJKMNP-Z]{16}$/.test(c)) { say(c.length === 16 ? 'В коде есть лишний знак. Букв I, L, O и цифр 0, 1 в нём не бывает.' : 'В коде 16 знаков, введено ' + c.length + '.', true); input.focus(); return; }
+      b.disabled = true; say('Проверяю код…');
+      call({ op: 'check', code: c }).then(function (r) {
+        b.disabled = false;
+        if (r.status === 404) { say('Такого кода нет. Сверь его с кодом на другом устройстве.', true); return; }
+        if (r.status !== 200) throw new Error('check ' + r.status);
+        setCode(c); start();
+      }).catch(function () { b.disabled = false; say('Нет связи с хранилищем. Проверь интернет и нажми ещё раз.', true); });
+    }
+    function draw() {
+      box.textContent = ''; msg = el('p', { class: 'sync-msg', role: 'status' });
+      box.append(el('h2', { text: code ? 'Общий прогресс включён' : 'Один прогресс на телефоне и маке' }), x);
+      if (code) {
+        const shown = el('output', { class: 'sync-code', text: Y.pretty(code) });
+        const cp = button('Скопировать код', function () { copy(Y.pretty(code)).then(function () { cp.textContent = 'Скопировано'; }, function () { getSelection().selectAllChildren(shown); say('Код выделен, скопируй его.'); }); });
+        const now = button('Сверить сейчас', function () { now.disabled = true; say('Сверяю…'); Y.now().then(function () { now.disabled = false; }); }, true);
+        box.append(shown, el('div', { class: 'sync-row' }, cp, now), msg,
+          el('p', { text: native ? 'На телефоне открой Академию, нажми «Связать с маком» и введи этот код. Он действует сразу на все пять курсов.' : 'Этот код связывает твои устройства. Введи его в любом из пяти приложений на маке, и он подойдёт ко всем.' }),
+          el('p', { class: 'dim', text: 'Никому не показывай код: с ним можно увидеть и изменить твой прогресс.' }),
+          el('button', { type: 'button', class: 'sync-off', text: 'Отключить ' + HERE, on: function (e) {
+            if (e.currentTarget.dataset.sure) { setCode(''); fail = ''; courses.forEach(function (c) { c.reset(); }); draw(); tell(); return; }
+            e.currentTarget.dataset.sure = '1'; e.currentTarget.textContent = 'Точно отключить? Пройденное останется ' + HERE;
+          } }));
+        say(Y.status(), !!fail);
+      } else {
+        const input = el('input', { class: 'sync-field', type: 'text', placeholder: 'XXXX-XXXX-XXXX-XXXX', 'aria-label': 'Код связи', autocomplete: 'off', autocapitalize: 'characters', autocorrect: 'off', spellcheck: 'false', enterkeyhint: 'go', maxlength: '40' });
+        const go = button('Связать', function () { join(go, input); }, !!native), make = button('Создать код', function () { create(make); }, !native);
+        input.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); join(go, input); } });
+        const enter = el('section', null, el('h3', { text: native ? 'Код уже есть на телефоне' : 'Ввести код с мака' }), native ? null : el('p', { text: 'На маке открой любое из пяти приложений, нажми «Связать с телефоном» и создай код.' }), el('div', { class: 'sync-row' }, input, go));
+        const fresh = el('section', null, el('h3', { text: native ? 'Создать код' : 'Кода ещё нет' }), el('p', { text: native ? 'Один код на все пять курсов. Введёшь его один раз на телефоне.' : 'Можно создать код здесь и ввести его на маке.' }), el('div', { class: 'sync-row' }, make));
+        box.append(el('p', { text: 'Пройденное на обоих устройствах объединится, ничего не затрётся. Незаконченный урок можно будет продолжить на другом устройстве.' }));
+        if (native) box.append(fresh, enter); else box.append(enter, fresh);
+        box.append(msg);
+      }
+    }
+    draw();
+    const refresh = function () { if (dlg.open && code) say(Y.status(), !!fail); };
+    watchers.push(refresh);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', function () { watchers.splice(watchers.indexOf(refresh), 1); dlg.remove(); tell(); });
+    document.body.append(dlg); dlg.showModal();
+    return dlg;
+  };
+  /* Строка с состоянием и кнопкой: в курсе и на общей главной. */
+  Y.card = function () {
+    const p = el('p', { role: 'status' }), b = el('button', { type: 'button', class: 'btn btn-second', on: function () { Y.open(); } }), wrap = el('div', { class: 'sync-card' }, p, b);
+    const fill = function () { if (!wrap.isConnected && wrap.dataset.on) { watchers.splice(watchers.indexOf(fill), 1); return; } p.textContent = Y.status(); b.textContent = Y.action(); };
+    fill(); watchers.push(fill); setTimeout(function () { wrap.dataset.on = '1'; }, 0);
+    return wrap;
+  };
+})();
+</script>
+<script>
+/* Общая главная: читает прогресс, который курсы сохранили на этом устройстве. Если устройства связаны кодом, сверяет все пять курсов. */
 (function () {
   'use strict';
   const C = window.COURSES, $ = function (id) { return document.getElementById(id); };
@@ -346,8 +631,9 @@ dt { font-size: 13px; color: var(--muted); } dd { margin-top: 3px; font-size: 25
   function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function draw() {
     C.forEach(function (c) {
-      const s = read('academy.' + c.id) || {}, b = read('academy.brief.' + c.id) || {}, log = s.log || [];
-      c.done = Math.min(c.total, b.total ? b.done : Object.keys(s.done || {}).length);
+      const s = read('academy.' + c.id) || {}, b = s.brief || read('academy.brief.' + c.id) || {}, log = s.log || [], done = s.done || {};
+      /* несданный экзамен не считается */
+      c.done = Math.min(c.total, Object.keys(done).filter(function (k) { return (k !== 'x1' && k !== 'x2') || done[k].acc >= 80; }).length);
       c.b = b; c.last = Math.max(b.t || 0, s.resume ? s.resume.t || 0 : 0, log.length ? log[log.length - 1].t : 0);
       c.on = c.done > 0 || !!s.resume || c.last > 0;
       const now = new Date(), day = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
@@ -370,6 +656,13 @@ dt { font-size: 13px; color: var(--muted); } dd { margin-top: 3px; font-size: 25
     ['a', 'b'].forEach(function (k) { const i = el('img'); i.src = 'img/' + c.id + '-' + k + '.webp'; i.width = 1560; i.height = 1070; i.alt = k === 'a' ? c.node : ''; viz.append(i); });
   }
   draw();
+  const Y = window.AcademySync, note = $('h-sync');
+  Y.attach(C.map(function (c) {
+    const key = 'academy.' + c.id;
+    return { id: c.id, load: function () { return Object.assign({ v: 2, xp: 0, streak: 0, lastDay: null, days: {}, done: {}, srs: {}, sound: true }, read(key)); },
+      save: function (d) { if (Object.keys(d.by).length || Object.keys(d.done).length || d.resume) try { localStorage.setItem(key, JSON.stringify(d)); } catch (e) { /* места нет: останется прежнее */ } }, changed: draw };
+  }));
+  note.append(Y.card());
   window.addEventListener('pageshow', function (e) { if (e.persisted) draw(); });
   /* Свет: на компьютере идёт за курсором, на телефоне за прокруткой. */
   const cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
